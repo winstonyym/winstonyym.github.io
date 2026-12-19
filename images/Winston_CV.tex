@@ -1,0 +1,1078 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot, % set margins without considering header and footer
+    top=2 cm, % seperation between body and page edge from the top
+    bottom=2 cm, % seperation between body and page edge from the bottom
+    left=2 cm, % seperation between body and page edge from the left
+    right=2 cm, % seperation between body and page edge from the right
+    footskip=1.0 cm, % seperation between body and footer
+    % showframe % for debugging 
+]{geometry} % for adjusting page geometry
+\usepackage{titlesec} % for customizing section titles
+
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage{array} % tabularx requires this
+\usepackage[dvipsnames]{xcolor} % for coloring text
+\definecolor{primaryColor}{RGB}{0, 0, 0} % define primary color
+\usepackage{enumitem} % for customizing lists
+\usepackage{fontawesome5} % for using icons
+\usepackage{amsmath} % for math
+\usepackage[
+    pdftitle={Winston Yap's CV},
+    pdfauthor={Winston Yap},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref} % for links, metadata and bookmarks
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+\usepackage{bookmark} % for bookmarks
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage{changepage} % for one column entries (adjustwidth environment)
+\usepackage{paracol} % for two and three column entries
+\usepackage{ifthen} % for conditional statements
+\usepackage{needspace} % for avoiding page brake right after the section title
+\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+
+% Ensure that generate pdf is machine readable/ATS parsable:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\usepackage{charter}
+\usepackage{ragged2e}
+
+
+% Some settings:
+\justifying
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
+\pagestyle{empty} % no header or footer
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+\setlength{\columnsep}{0.15cm} % set column seperation
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % clear all header/footer fields
+
+\AtBeginDocument{\label{FirstPage}}
+
+% Footer: Page X/Y (Y links to page 1)
+\fancyfoot[C]{Page \thepage/\hyperref[FirstPage]{7}}
+
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Create a label at the very start of the document
+\AtBeginDocument{\label{FirstPage}}
+
+% Optional: rule line removal
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    % left space:
+    -1pt
+}{
+    % top space:
+    0.3 cm
+}{
+    % bottom space:
+    0.2 cm
+} % section title spacing
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$} % custom bullet points
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0 cm + 10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights
+
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights for bullet entries
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0 cm + 0.00001 cm
+    }{
+        0 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+} % new environment for one column entries
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{threecolentry}[3][]{
+    \onecolentry
+    \def\thirdColumn{#3}
+    \setcolumnwidth{, \fill, 4.5 cm}
+    \begin{paracol}{3}
+    {\raggedright #2} \switchcolumn
+}{
+    \switchcolumn \raggedleft \thirdColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for three column entries
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+} % new environment for the header
+
+\newcommand{\placelastupdatedtext}{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
+  \AddToShipoutPictureFG*{% Add <stuff> to current page foreground
+    \put(
+        \LenToUnit{\paperwidth-2 cm-0 cm+0.05cm},
+        \LenToUnit{\paperheight-1.0 cm}
+    ){\vtop{{\null}\makebox[0pt][c]{
+        \small\color{gray}\textit{Last updated in September 2024}\hspace{\widthof{Last updated in September 2024}}
+    }}}%
+  }%
+}%
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+
+% new command for external links:
+
+
+\begin{document}
+
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{$|$}
+
+    \begin{header}
+        \fontsize{25 pt}{25 pt}\selectfont Winston Yap
+
+        \\[-1pt]
+
+        \normalsize
+        \mbox{\textbf{SMU Overseas Postdoctoral Fellow | Ezra Systems Postdoctoral Associate, Cornell University}}%
+        \\[-11pt]
+        \kern 5.0 pt%
+        {Last Updated 18 Dec 2026}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{mailto:winstonyap@smu.edu.sg}{winstonyap@smu.edu.sg}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{https://www.winstonyym.com}{https://www.winstonyym.com }}%
+    \end{header}
+
+    \vspace{10 pt}
+
+
+    \section{RESEARCH AREAS}
+        \vspace{5pt}
+
+        \begin{onecolentry}
+            \begin{adjustwidth}{0.5em}{0pt} % Adjust the first argument for indentation
+                \begin{highlightsforbulletentries}    
+                \setlength{\itemsep}{-2pt}
+                    \item Urban Complexity and Systems Thinking
+                    \item Urban Health and Sustainability
+                    \item Network Science and Graph Machine Learning
+                    \item Open Source and Globally Scalable Urban Analytics
+                \end{highlightsforbulletentries}
+            \end{adjustwidth}
+        \end{onecolentry}
+    \section{EDUCATION}
+    \vspace{5pt}
+
+    \begin{onecolentry}
+        \textbf{National University of Singapore}, Singapore
+    \end{onecolentry}
+    \begin{twocolentry}{Nov 2025} Ph.D. in Urban Analytics \end{twocolentry}
+\begin{onecolentry}
+    \begin{adjustwidth}{0.5em}{0pt}
+    \end{adjustwidth} 
+\end{onecolentry} 
+\vspace{10pt}
+    \begin{onecolentry}
+        \textbf{National University of Singapore}, Singapore
+    \end{onecolentry}
+    \begin{twocolentry}{Apr 2018} Master of Urban Planning \end{twocolentry}
+\begin{onecolentry}
+    \begin{adjustwidth}{0.5em}{0pt}
+    \end{adjustwidth}
+\end{onecolentry} 
+\vspace{10pt}
+    \begin{onecolentry}
+        \textbf{National University of Singapore}, Singapore
+    \end{onecolentry}
+    \begin{twocolentry}{Apr 2017} Bachelor of Science in Real Estate \end{twocolentry}
+\begin{onecolentry}
+    \begin{adjustwidth}{0.5em}{0pt}
+    \end{adjustwidth}
+\end{onecolentry}
+
+  \section{RESEARCH EXPERIENCE}
+  \vspace{5pt}
+
+\begin{twocolentry}{Dec 2026 -- Now}
+
+\textbf{Research Consultant} 
+\end{twocolentry}
+\begin{onecolentry}
+    \textit{Overture Maps Foundation, Linux Foundation}
+\end{onecolentry}
+\begin{onecolentry}
+\begin{highlights}
+\setlength{\itemsep}{-2pt}
+\item Data Science and Research Support for the Global Entity Reference System (GERS) Data Model
+\end{highlights}
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{Aug 2026 -- Now}
+
+\textbf{SMU Overseas Postdoctoral Fellow} 
+\end{twocolentry}
+\begin{onecolentry}
+    \textit{College of Integrative Studies, Singapore Management University, Singapore}
+\end{onecolentry}
+Advisor: Prof. Clayton Miller
+\begin{onecolentry}
+\begin{highlights}
+\end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{Feb 2026 -- Now}
+
+\textbf{Ezra Systems Postdoctoral Associate} 
+\end{twocolentry}
+\begin{onecolentry}
+    \textit{Systems Engineering, Cornell University, Ithaca, NY, USA}
+\end{onecolentry}
+Advisor: Prof. Oliver H. Gao
+\begin{onecolentry}
+\begin{highlights}
+\setlength{\itemsep}{-2pt}
+\item Human-AI Urban Systems Intelligence
+\item Urban Model Context Protocol (MCP) for Connecting AI Systems with Urban Data and Analytical Tools
+\end{highlights}
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{Jul 2024 -- Feb 2025}
+
+\textbf{Visiting Scholar} 
+\end{twocolentry}
+\begin{onecolentry}
+    \textit{Senseable City Laboratory, Massachusetts Institute of Technology, Cambridge, MA, USA}
+\end{onecolentry}
+Advisors: Prof. Carlo Ratti and Dr. Fábio Duarte
+\begin{onecolentry}
+\begin{highlights}
+\setlength{\itemsep}{-2pt}
+\item Quantifying Health Inequities with Large-Scale Urban Data and GeoAI
+\item Assessing Spatio-Temporal Network Growth in Chinese Cities
+\item Generative Geospatial Visualization and Narrative Generation with LLMs
+\end{highlights}
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{Jan 2024 -- Jul 2024}
+\textbf{PhD Industry Intern, ML Engineer}
+\begin{onecolentry}
+    \textit{Map IV, Inc., Spatial Technology Team, Nagoya, Japan}
+\end{onecolentry}
+\end{twocolentry}
+\begin{onecolentry}
+\begin{highlights}
+\item High Definition Mapping with 3D Deep Learning 
+\end{highlights}
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{Apr 2018 -- Aug 2021}
+\textbf{Graduate Research Associate} 
+\begin{onecolentry}
+    \textit{LKYCIC, Singapore University of Technology and Design, Singapore}
+\end{onecolentry}
+\end{twocolentry}
+\begin{onecolentry}
+Advisors: Prof. Chan Heng Chee, Prof. Harvey Neo, Prof. Belinda Yuen
+\begin{highlights}
+\setlength{\itemsep}{-2pt}
+\item Planning and Design of Age-Friendly Neighbourhoods in Singapore
+\item Comparative Analysis of Urbanization in Southeast Asian Megacities
+\item Investigating Socio-spatial Reconfiguration of Urban Cores Post-COVID
+\end{highlights}
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{Apr 2017 -- Aug 2017}
+\textbf{Graduate Research Assistant}
+\end{twocolentry}
+\begin{onecolentry}
+    \textit{Deguchi Lab, University of Tokyo, Kashiwanoha, Japan}
+\end{onecolentry}
+\begin{onecolentry}
+\begin{highlights}
+\item Urban Revitalization Planning with Local Communities
+\end{highlights}
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{Apr 2016 -- Aug 2016}
+\textbf{Summer Research Intern}
+\end{twocolentry}
+\begin{onecolentry}
+    \textit{Housing and Development Board, Ministry of National Development, Singapore}
+\end{onecolentry}
+\begin{onecolentry}
+\begin{highlights}
+\item Study of Industrial Planning Strategies and Design Criteria
+\end{highlights}
+\end{onecolentry}
+
+\section{ACADEMIC HONORS \& AWARDS}
+\vspace{5pt} 
+
+\begin{twocolentry}{2026} \textbf{SMU Overseas Postdoctoral Fellowship} 
+\end{twocolentry}
+\begin{onecolentry} College of Integrative Studies, Singapore Management University
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{2025} \textbf{Department Travel Award} for Attending CUPUM 2025 at London
+\end{twocolentry}
+\begin{onecolentry} Department of Architecture, National University of Singapore
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{2024} \textbf{WCS Young Leader} (Nominated from diverse partners and networks) \end{twocolentry}
+\begin{onecolentry} World Cities Summit, Ministry of National Development, Singapore
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{2024} \textbf{IFoU Young Ambassador} (Nominated by executive committee)  \end{twocolentry}
+\begin{onecolentry} International Forum on Urbanism
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{2024} \textbf{NUS Overseas Research Immersion Award} (Merit-based, fund MIT exchange)
+\end{twocolentry}
+\begin{onecolentry} College of Design and Engineering, National University of Singapore
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{2023} \textbf{NUS Overseas College Programme} (1 of 2 PhD students selected from NUS)
+\end{twocolentry}
+\begin{onecolentry} NUS Enterprise, National University of Singapore
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{2023} \textbf{PhD Dissertation Research Fellowship} (National Top 10 Data Science PhD)
+\end{twocolentry}
+\begin{onecolentry}Singapore Data Science Consortium, National Research Foundation
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{2023} \textbf{Asia Travel Award} for Attending FOSS4G Asia Conference at Seoul, South Korea
+\end{twocolentry}
+\begin{onecolentry}Open Source Geospatial Foundation
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{2021} \textbf{NUS PhD Research Scholarship} (Merit-based, support 4-year PhD study) \end{twocolentry}
+\begin{onecolentry} College of Design and Engineering, National University of Singapore
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{2017} \textbf{Asian Masters of Urbanism Certificate} (1 of 2 Master’s students from cohort) \end{twocolentry}
+\begin{onecolentry} Department of Architecture, National University of Singapore
+\end{onecolentry}
+
+\section{PUBLICATIONS}
+\vspace{5pt}
+\textbf{UNDER REVIEW / IN PREPARATION}
+\vspace{5pt}
+\begin{onecolentry}
+[25] \textbf{Yap, W.}, Miller, C., \& Gao, O. Revealing Global Urban Causal Mechanisms, (2026). In preparation.
+\vspace{10pt}
+
+[24] Liu, Z., Kwan, M.P., Wu, J., \textbf{Yap, W}., \& Li, H. Scaling of Disaster Mobility Reveals Neighbourhood Divides Shaped by Everyday Routines, (2026). In preperation, \textit{Nature Human Behaviour}.
+\vspace{10pt}
+
+[23] Fan, Z., \textbf{Yap, W.}, Law, S., Chen, Y., Li, J., \& Biljecki, F. Geometry and Appearance Encode Distinct Patterns of Urban Variation Globally, (2026). Major revision, \textit{Nature Communications}.
+\vspace{10pt}
+
+[22] Liu, Z., Kwan, M.P., Wu, J., \textbf{Yap, W}., \& Li, H. A Dominant Pattern of Trip-Distance Redistribution During Urban Disaster Recovery, (2026). Under review, \textit{Annals of the American Association of Geographers}.
+\vspace{10pt}
+
+[21] \textbf{Yap, W.}, Sy, C., Yang, H., Liu, X., Smith, K., Duarte, F., Zheng, Y., Ratti, C., Biljecki, F., Miller, C., \& Gao, O. Dynamic Human–AI Collaboration for Decision-Making in Complex Urban Systems, (2026). Under review, \textit{Nature Communications}. 
+\vspace{10pt}
+
+[20] Torkko, J., Quintana, M., Willberg, E., Malekzadeh, M., Yang, S.,
+\textbf{Yap, W.}, Korpilo, S., Gu, Y., Biljecki, F., \& Toivonen, T. Turning Over a New Leaf: Seasonal Dynamics in Perceiving Street-Level Greenery, (2026). Submitted to \textit{Landscape and Urban Planning}.
+\vspace{10pt}
+
+[19] Zhou, SS., Tao, L., Wei, H., \textbf{Yap, W.}, ..., Yang H. Emergent Capacity of Urban Low-Altitude Airspace Under Evolutionary Operator Strategies. (2026). Submitted to \textit{npj Urban Sustainability}.
+\vspace{10pt}
+
+[18] Luo, P., \textbf{Yap, W.}, Ratti, C., Santi, P., \& Duarte, F. Spatio-Temporal Topological Change in Chinese Cities, (2025). In preparation.
+\vspace{10pt}
+
+[17] \textbf{Yap, W.}, Strobel, L., \& Pruckner, M. Mapping Urban Structure and Inequality Through Semantic Mobility Patterns in Multiple Cities, (2025). In preparation.
+\vspace{15pt}
+\end{onecolentry}
+
+\textbf{PEER-REVIEWED JOURNAL PAPERS}
+\vspace{5pt}
+\begin{onecolentry}
+
+[17] Liu, P., \textbf{Yap, W.}, Hou, Y., Lei, B., Stouffs, R., \& Biljecki, F. A Graph-Based Human-Centred GeoAI for Understanding Street-Level Environment and Traffic Accident Frequency with Street View Imagery. 1-31. \textit{Journal of Urban Technology}. (2026).
+\vspace{10pt}
+
+[16] \textbf{Yap, W.}, Duarte, F., Zheng, Y., Jang, KM., Luo, P., Vineis, P., Ratti, C., \& Biljecki, F. Urban motifs associated with population health. \textit{Nature Health}. (2026). https://doi.org/10.1038/s44360-026-00151-9
+\vspace{10pt}
+
+[15] Liang, X., \textbf{Yap, W.}, \& Biljecki, F. Heterogeneous graph neural networks for building attribute prediction from hierarchical urban features and cross-view imagery. 234, 185-204. \textit{ISPRS Journal of Photogrammetry and Remote Sensing}. (2026).
+\vspace{10pt}
+
+[14] Ma, R., Cao, B., \textbf{Yap, W.}, Cao, N., Ratti, C., \& Duarte, F. GeoNarrative - Transforming Geospatial Textual Data into Narrative Storytelling Visualization. \textit{IEEE VIS 2026}.
+\vspace{10pt}
+
+[13] Fujiwara, K., Tsurumi, R., Kiyono, T., Fan, Z., ... \textbf{Yap, W.}, \& Biljecki, F. VoxCity: A Seamless Framework for Open Geospatial Data Integration, Grid-Based Semantic 3D City Model Generation, and Urban Environment Simulation. \textit{Computers, Environment, and Urban Systems}, 123, 102366, (2026).
+\vspace{10pt}
+
+[12] Moser, M., Resch, B., Zeile, P., Keskin, M., Schmidt, S., \textbf{Yap, W.}, Graf, D., Heinke, M., \& Gandhi, S. Understanding the Influence of Urban Characteristics on Cyclists’ Stress Measured through Wearable Sensors: A Quantitative Open Data Approach. \textit{Environment and Planning B: Urban Analytics and City Science}. 0-0, (2025).
+\vspace{10pt}
+
+[11] \textbf{Yap, W.}, Wu, A. N., Miller, C., \& Biljecki, F. Revealing building operating carbon dynamics for multiple cities. \textit{Nature Sustainability}, 1-12, (2025). https://doi.org/10.1038/s41893-025-01615-8.
+\vspace{10pt}
+
+[10] Gu, Y., Quintana, M., Liang, X., Ito, K., \textbf{Yap, W.}, \& Biljecki, F. Designing effective image-based surveys for urban visual perception. \textit{Landscape and Urban Planning}, 260, 105368, (2025).
+\vspace{10pt}
+
+[9] Fujiwara, K., Khomiakov, M., \textbf{Yap, W.}, Ignatius, M., \& Biljecki, F. Microclimate Vision: Multimodal prediction of climatic parameters using street-level and satellite imagery. \textit{Sustainable Cities and Society}, 114, 105733, (2024).
+\vspace{10pt}
+
+[8] Hou, Y., Quintana, M., Khomiakov, M., \textbf{Yap, W.}, Ouyang, J., Ito, K., ... \& Biljecki, F. Global Streetscapes—A comprehensive dataset of 10 million street-level images across 688 cities for urban science and analytics. \textit{ISPRS Journal of Photogrammetry and Remote Sensing}, 215, 216-238, (2024). 
+\vspace{10pt}
+
+[7] Wang, S., Huang, X., Liu, P., Zhang, M., ..., \textbf{Yap, W.}., \& Bao, S. Mapping the landscape and roadmap of geospatial artificial intelligence (GeoAI) in quantitative human geography: An extensive systematic review. \textit{International Journal of Applied Earth Observation and Geoinformation}, 128, 103734, (2024).
+\vspace{10pt}
+
+[6] \textbf{Yap, W.} \& Biljecki, F. A Global Feature-Rich Network Dataset of Cities and Dashboard for Comprehensive Urban Analyses. \textit{Scientific Data}, 10, 667, (2023). https://doi.org/10.1038/s41597-023-02578
+\vspace{10pt}
+
+[5] \textbf{Yap, W.}, Stouffs, R. \& Biljecki, F. Urbanity: automated modelling and analysis of multidimensional networks in cities. \textit{npj Urban Sustainability}, 3, 45, (2023). https://doi.org/10.1038/s42949-023-00125-w
+\vspace{10pt}
+
+[4] \textbf{Yap, W.}, Chang, J. H., \& Biljecki, F. Incorporating networks in semantic understanding of streetscapes: Contextualising active mobility decisions. \textit{Environment and Planning B: Urban Analytics and City Science}, 50, 1416-1437, (2022). https://doi.org/10.1177/2399808322113883
+\vspace{10pt}
+
+[3] \textbf{Yap, W.}, Janssen, P., \& Biljecki, F. Free and open source urbanism: software for urban planning practice. \textit{Computers, Environment and Urban Systems}, 96, 101825, (2022). https://doi.org/10.1016/j.compenvurbsys.2022.10182
+\vspace{1pt}
+
+[2] Hou, Y., \textbf{Yap, W.}, Chua, R., Song, S., \& Yuen, B. The associations between older adults’ daily travel pattern and objective and perceived built environment: A study of three neighbourhoods in Singapore. \textit{Transport Policy}, 99, 314-328, (2020).
+\vspace{10pt}
+
+[1] Song, S., \textbf{Yap, W.}., Hou, Y., \& Yuen, B. Neighbourhood built Environment, physical activity, and physical health among older adults in Singapore: A simultaneous equations approach. \textit{Journal of Transport \\& Health}, 18, 100881,  (2020).
+\vspace{15pt}
+
+\end{onecolentry}
+\textbf{CONFERENCE AND WORKSHOP PAPERS}
+\vspace{5pt}
+\begin{onecolentry}
+
+[5] \textbf{Yap, W.} \& Gao, O. Eliciting Causal Urban System Intelligence through AI-Powered Knowledge Graphs. \textit{Conference on Complex Systems}, (2026, October).
+\vspace{10pt}
+
+[4] \textbf{Yap, W.} \& Biljecki, F. Leveraging Urban Graphs for Multi-Scalar Urban Analytics. \textit{In Proceedings of the 19th International Conference on Computational Urban Planning and Urban Management}, (2025, June).
+\vspace{10pt}
+
+[3] Miller, C., Quintana, M., Frei, M., ... \textbf{Yap, W.}, \& Biljecki, F. Introducing the cool, quiet city competition: predicting smartwatch-reported heat and noise with digital twin metrics. \textit{In Proceedings of the 10th ACM International Conference on Systems for Energy-Efficient Buildings, Cities, and Transportation}, 298-299, (2023, November). 
+\vspace{10pt}
+
+[2] \textbf{Yap, W.} \& Biljecki, F. Global Tool for Open Urban Network Analysis. \textit{UN-Habitat Urban Thinkers Campus Workshop for FOSS4G Asia}, (2023, December).
+\vspace{10pt}
+
+[1] \textbf{Yap, W.} \& Neo, H. Drivers and Challenges of Digital Citizen Participation: Experiential Evidence from Southeast Asian Cities. \textit{RC21 Conference on Sensing the City}, (2021, July).
+\vspace{15pt}
+
+\end{onecolentry}
+
+\textbf{CASE STUDY REPORTS}
+\vspace{5pt}
+\begin{onecolentry}
+[1] Chan, H. C. \& \textbf{Yap, W}. Housing and the city: The Singapore case. \textit{Council of Urban Initiatives, UN-Habitat, UCL IIPP and LSE Cities}, (2023).
+\vspace{15pt}
+\end{onecolentry}
+
+\textbf{BOOKS AND BOOK CHAPTERS}
+\vspace{5pt}
+\begin{onecolentry}
+
+[7] Nicholas, S \& \textbf{Yap, W}. Is the City Center Hollowing Out?, In Chan, H. C., Neo, H., \& Joyce, S (Eds), Socio-spatial Reconfiguration of the City Post-Covid, \textit{World Scientific}, (2024).
+\vspace{10pt}
+
+[6] Chan, H. C., \textbf{Yap, W}., \& Nicholas, S. The Magic of Modernity, In Chan, H. C., Neo, H., \& Joyce, S (Eds), Socio-spatial Reconfiguration of the City Post-Covid, \textit{World Scientific}, (2024).
+\vspace{10pt}
+
+[5] Yuen, B., Močnik, Š., Moogoor, A., Dieterich, A., \textbf{Yap, W.}, \& Bhuyan, M. R. Age-friendly Neighbourhood Environmental Audit Toolkit, \textit{World Scientific}, (2022).
+\vspace{10pt}
+
+[4] Yuen, B., Bhuyan, M. R., Dieterich, A.,\textbf{Yap, W.}, \& Chua, R. Age-friendly Neighbourhood Post-implementation Toolkit, \textit{World Scientific}, (2022).
+\vspace{10pt}
+
+[3] Yuen, B., Bhuyan, M. R., Song, S., Moogoor, A., \textbf{Yap, W.}, Močnik, Š., \& Chua, R. Age-friendly Neighbourhood Planning and Design Guidelines: A Singapore Case Study, \textit{World Scientific}, (2022).
+\vspace{10pt} 
+
+[2] \textbf{Yap, W.} \& Norakmal, H. Tokyo - Pushing Frontiers, Planning for Society 5.0., In Arturo, B., Christos, C., Bruno, L., \& Chan, H. C. (Eds),
+Cities in a Time of Global Emergencies. \textit{IMD Business School}, (2021).
+\vspace{10pt}
+
+[1] Yuen, B., Močnik, Š., Yu, C. F., \& \textbf{Yap, W.}. Ageing-friendly neighbourhoods in Singapore, Asia-Pacific, Europe and North America: An Annotated Bibliography, \textit{Springer Briefs in Aging}, (2020).
+\vspace{15pt}
+\end{onecolentry}
+
+\textbf{OPEN-SOURCE SOFTWARE}
+\vspace{5pt}
+\begin{onecolentry}
+
+[1] \textbf{Yap, W.} (Lead Developer). Urbanity: Open-Source Python library for Urban Graph Analytics. (164 stars). \textit{GitHub 2022}. https://github.com/winstonyym/urbanity
+\vspace{15pt}
+
+\end{onecolentry}
+
+\textbf{OPEN-ACCESS DATASETS}
+\vspace{5pt}
+\begin{onecolentry}
+
+[2] \textbf{Yap, W.} \& Biljecki, F. A Global Feature-Rich Network Dataset of Cities and Dashboard for Comprehensive Urban Analyses. \textit{Figshare 2023}. https://doi.org/10.6084/m9.figshare.22124219
+\vspace{10pt}
+
+[1] Hou, Y., Quintana, M., Khomiakov, M., \textbf{Yap, W.}, Ouyang, J., Ito, K., ... \& Biljecki, F. Global Streetscapes-A comprehensive dataset of 10 million street-level images across 688 cities for urban science and analytics. \textit{Hugging Face 2024}. https://huggingface.co/datasets/NUS-UAL/global-streetscapes
+\vspace{5pt}
+\end{onecolentry}
+
+\section{PRESENTATION AND SESSIONS}
+\vspace{5pt}
+
+\begin{onecolentry}
+\textbf{DEPARTMENT AND LAB SEMINARS}
+\vspace{5pt}
+
+[6] “Urban Graph Analytics: Connecting Cities, Data, and People”, at the \textit{Institute of Remote Sensing and GIS}, Peking University, October 2025.
+\vspace{10pt}
+
+[5] “Urban Graph Analytics: Connecting Cities, Data, and People”, at the \textit{Department of Architecture}, Tsinghua University, October 2025.
+\vspace{10pt}
+
+[4] “Leveraging Urban Graphs for Multiscalar Urban Analytics”, at the \textit{Sustainable Design Group}, University of Cambridge, July 2025.
+\vspace{10pt}
+
+[3] “Modeling Complex Urban Systems with Open Source Software”, at the \textit{City Form Lab}, Massachusetts Institute of Technology, October 2024.
+\vspace{10pt}
+
+[2] “Multi-scalar Urban Analytics with Graphs” at the \textit{London-Singapore Urban Analytics Seminar for Liveable Cities}, August 2025.
+\vspace{10pt}
+
+[1] “Urban Network Modelling and Analytics” at the \textit{Department of Architecture and Building Engineering}, Tokyo Institute of Technology, April 2024.
+\vspace{15pt}
+\end{onecolentry}
+
+\begin{onecolentry}
+\textbf{INVITED TALKS}
+\vspace{5pt}
+
+[8] “Scaling Urban Analytics Globally with Open Data and Open-Source Tools”, at \textit{University of Southern California, Spatial Sciences Institute}, April 2026.
+\vspace{10pt}
+
+[7] “Urban Health and Graph Deep Learning in US Cities”, at \textit{Imperial College London School of Public Health}, February 2026.
+\vspace{10pt}
+
+[6] “Unleashing the Power of Connections in Cities with Graphs”, at \textit{Cambridge Centre for Advanced Research and Education}, December 2025.
+\vspace{10pt}
+
+[5] “Revealing the Power of Connections in Cities: Urban Graphs for Scalable, Data-Driven Planning and Design”, at \textit{Lee Kuan Yew Centre for Innovative Cities Seminar Series}, September 2025.
+\vspace{10pt}
+
+[4] “Open Source Software \\& Urban Network Analytics”, at \textit{Takenaka Corporation Tokyo Headquarters}, April 2024.
+\vspace{10pt}
+
+[3] “Unlocking Urban Insights: How Technology Shapes City Planning and Management”. \textit{Singapore Management University Integrative Fiesta}, September, 2023.
+\vspace{10pt}
+
+[2] “Multidimensional Network Modelling with Urbanity”. \textit{127th OGC Member Meeting: Digital Twins Special Session}, September 2023.
+\vspace{10pt}
+
+[1] “Free and Open Source Digital Planning Tools”. \textit{Planning Institute of Australia, PlanTech Series}, July 2023.
+\vspace{15pt}
+
+\end{onecolentry}
+
+\begin{onecolentry}
+\textbf{CONFERENCE PRESENTATIONS}
+\vspace{5pt}
+
+[9] Panellist, “Climate Change and AI for Sustainable Urban Futures”, in the session “Governing Climate AI Futures IV: Relation: Obligation, Consent, and the Right Not to Deposit” (organised by Janelle Knox-Hayes and Parisa M. Setayesh), \textit{American Association of Geographers Annual Meeting}, New York City, February 2027. Forthcoming.
+\vspace{10pt}
+
+[8] “Human-AI Collaborative Platform for Dynamic Urban Systems Mapping” \textit{American Association of Geographers Annual Meeting}, New York City, February 2027. Forthcoming.
+\vspace{10pt}
+
+[7] “Human-AI Collaborative Platform for Urban Systems Intelligence with Knowledge Graph Retrieval” \textit{American Geophysical Union Annual Meeting}, San Francisco, December 2026.
+\vspace{10pt}
+
+[6] “GeoNarrative - Transforming Geospatial Textual Data into Narrative Storytelling Visualization” (co-author) \textit{IEEE VIS 2026}, November 2026.
+\vspace{10pt}
+
+[5] “Eliciting Causal Urban System Intelligence through AI-Powered Knowledge Graphs” \textit{Conference on Complex Systems}, Binghamton University, October 2026.
+\vspace{10pt}
+
+[4] “Leveraging Urban Graphs for Multi-Scalar Urban Analytics” \textit{19th International Conference on Computational Urban Planning and Urban Management}, June 2025.
+\vspace{10pt}
+
+[3] “Science-based Approach to Future Scenario Planning” \textit{Urban Solutions and Sustainability R\&D Conference}, October 2023.
+\vspace{10pt}
+
+[2] "Free and Open Source Urbanism: Software for Urban Planning" at the \textit{NUS-SUTD PhD Symposium}, May 2022.
+\vspace{10pt}
+
+[1] "Drivers and Challenges of Digital Citizen Participation: Experiential Evidence from Southeast Asian Cities" at the \textit{RC21 Conference: Sensing the City}, July 2021.
+\vspace{15pt}
+
+\end{onecolentry}
+
+\begin{onecolentry}
+\textbf{ORGANIZED PANELS}
+\vspace{5pt}
+
+[3] "Causal Inference in the Geospatial Context: Applications, Progress, and Challenges I and II" in \textit{American Association of Geographers Annual Meeting}, February 2027. Forthcoming.
+\vspace{0pt}
+
+Co-organizers: Kexin Song (Yale University), Chengbin Deng (Cornell University), and Filip Biljecki (National University of Singapore)
+\vspace{10pt}
+
+[2] "Decarbonizing Cities" in \textit{International Forum of Urbanism Global Seminar}, October 2024. 
+\vspace{0pt}
+
+Panellists: Prof. Arno Schlueter (ETH Zurich) and Prof. Jin Yeu Tsou (City University of Hong Kong)
+\vspace{10pt}
+
+[1] "Street view imagery: Have we answered all the questions with it\? What’s left to do\?" in \textit{4th Spatial Data Science Symposium}, September 2023. 
+\vspace{0pt}
+
+Panellists: Prof. Yuhao Kang (University of South Carolina), Prof. Mohamed R. Ibrahim (University of Leeds), and Prof. Pengyuan Liu (Nanjing University of Information Science and Technology)
+\vspace{10pt}
+
+\end{onecolentry}
+
+\section{TEACHING EXPERIENCES}
+\vspace{5pt}
+\textbf{Cornell University}
+\begin{twocolentry}{Fall 2026}
+\textbf{Postdoctoral Teaching Assistant} 
+\end{twocolentry}
+\begin{onecolentry}
+    Course: Ezra Systems Seminar (SYSEN 6100) \\
+    Teaching Faculty: Professors Alexandra Coso Strong \& Gregory Joseph Falco
+     \begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Support seminar engagement with interdisciplinary systems research
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{Spring 2026}
+\textbf{Guest Lecturer} 
+\end{twocolentry}
+\begin{onecolentry}
+    Course: Data Science for Socio-Technical Systems (SYSEN 5460) \\
+    Teaching Faculty: Professor Timothy Fraser
+     \begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Introduce open source urban analytics to M.Eng system engineering students
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+\vspace{10pt}
+
+\textbf{National University of Singapore}
+\begin{twocolentry}{Spring 2023}
+\textbf{Guest Lecturer} 
+\end{twocolentry}
+\begin{onecolentry}
+    Course: Introduction to Geographic Information System \\
+    Faculty: Professor Rudi Stouffs
+     \begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Design and deliver lecture to postgraduate students
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{Fall 2023}
+\textbf{Teaching Assistant} 
+\end{twocolentry}
+\begin{onecolentry}
+    Course Title: Artificial Intelligence for Design \\
+    Teaching Faculty: Professor Rudi Stouffs
+     \begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Led programming tutorial lecture
+            \item Mentored undergraduate students in open-ended projects.
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{Spring 2022}
+\textbf{Teaching Assistant} 
+\end{twocolentry}
+\begin{onecolentry}
+    Course Title: Planning Technologies and Spatial Programming \\
+    Teaching Faculty: Professor Filip Biljecki
+     \begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Help code troubleshooting during lectures
+            \item Mentored graduate students in open-ended projects
+            \item Project evaluation and grading
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+\vspace{10pt}
+
+\textbf{Singapore University of Technology and Design}
+\begin{twocolentry}{Spring 2023}
+\textbf{Guest Lecturer} 
+\end{twocolentry}
+\begin{onecolentry}
+     \begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Helped design the course, including lectures, homework, and project
+            \item Led programming workshop and lecture
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+\vspace{10pt}
+
+\section{STUDENTS MENTORED}
+\vspace{5pt}
+\begin{onecolentry}
+    \textbf{Cornell University}
+     \begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Master of Engineering in Computer Science: Krishiv Vora, Evan Zhang, Parvi Chadha, Aryaman Kumar, Latika Sreenath, Jerry Huang, Kanchan Javalkar, Troy Wu, Jianxiang Gao, Lina Hao, Chaithat Vanasrisawasd
+            \item Master of Engineering in Systems Engineering: Josh Menezes
+            \item Bachelor of Science in Electrical and Computer Engineering: Andrew Wu
+            \item Bachelor of Arts in Economics and Data Science: Bill Chen
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{onecolentry}
+    \textbf{National University of Singapore}
+     \begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Master Student in Spatial, Transport and Environmental Economics: Brian van Laar (cross-registered from VU Amsterdam)
+            \item Master Student in Urban Planning: Gu Youlong
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{onecolentry}
+    \textbf{Singapore University of Technology and Design}
+     \begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Bachelor of Engineering in Computer Science: Joshua Tay 
+            \item Bachelor of Social Sciences in Geography: Anniesa Foo  
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+
+\vspace{15pt}
+
+\section{PROFESSIONAL SERVICES \\& LEADERSHIP}
+\vspace{5pt}
+
+\begin{onecolentry}
+    \textbf{Organizing Committee}
+     \begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt}
+            \item Session Co-Organizer, American Association of Geographers Annual Meeting, 2027
+            \item Session Chair (Structure and Hierarchy in Directed and Relational Networks), Conference on Complex Systems, 2026
+            \item College Representative, NUS Heart of Leadership Programme, 2025
+            \item Singapore Representative, United Nations Industrial Development Organization Bridge for Cities Dialogue, 2025
+            \item Young Leader, World Cities Summit Young Leaders Symposium, 2024 and 2025
+            \item Singapore Representative,  Japanese Education Ministerial Roundtable Dialogue, 2024
+            \item Session Chair, International Forum of Urbanism Global Seminar, 2024
+            \item Workshop Chair, UN-Habitat Urban Thinker Campus Workshop, 2023
+            \item Lead Representative, NUS Cities Panel of Advisors Showcase, 2023
+            \item Session Chair, 4th Spatial Data Science Symposium, 2023
+            \item Executive Committee, NUS-SUTD PhD Symposium, 2022
+            \item College Representative, National University of Singapore Graduate Education Virtual Open House, 2022
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{onecolentry}
+    \textbf{Reviewer}
+     \begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt}
+            \item \textit{Annals of the American Association of Geographers} (Taylor \& Francis)
+            \item \textit{Cities} (Elsevier)
+            \item \textit{Computers, Environment and Urban Systems} (Elsevier)
+            \item \textit{Environment and Planning B: Urban Analytics and City Science} (SAGE)
+            \item \textit{Geographical Analysis} (Wiley)
+            \item \textit{Geoforum} (Elsevier)
+            \item \textit{International Journal of Applied Earth Observation and Geoinformation} (Elsevier)
+            \item \textit{International Journal of Digital Earth} (Taylor \\& Francis)
+            \item \textit{International Journal of Geographical Information Science} (Taylor \\& Francis)
+            \item \textit{Journal of Open Source Software}
+            \item \textit{npj Urban Sustainability} (Springer Nature)
+            \item \textit{Nature Climate Change} (Springer Nature)
+            \item \textit{Nature Cities} (Springer Nature)
+            \item \textit{Nature Health} (Springer Nature)
+            \item \textit{Scientific Data} (Springer Nature)
+            \item \textit{Scientific Reports} (Springer Nature)
+            \item \textit{Sustainable Cities and Society} (Elsevier)
+            \item \textit{Transactions in GIS} (Wiley)
+            \item \textit{Transportation Research Part D: Transport and Environment} (Elsevier)
+            \item \textit{Urban Informatics} (Springer Nature)
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}
+\end{onecolentry}
+\vspace{15pt}
+
+\section{OUTREACH ACTIVITIES}
+\vspace{5pt}
+
+\begin{twocolentry}{2026}
+\textbf{MIT Lab Visits}  
+\end{twocolentry}
+\begin{onecolentry}
+     \begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Lab visit to Sustainable Urbanization Lab, Senseable City Lab, Leventhal Center for Advanced Urbanism, and City Form Lab
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+\vspace{5pt}
+
+\begin{twocolentry}{2025}
+\textbf{Singapore-Nagoya Overseas Partnership}  
+\end{twocolentry}
+\begin{onecolentry}
+https://www.nuglobalcampus.org/
+     \begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Led and organize research exchange with postgraduate students and staff 
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+\vspace{5pt}
+
+\begin{twocolentry}{2025}
+\textbf{NUS Public Events Series}  
+\end{twocolentry}
+\begin{onecolentry}
+https://cde.nus.edu.sg/arch/news\_and\_events/events\_ay2526\_public\_lecture\_convo\_260825/
+\begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Led and organize lab visit  with Professor Perry Yang (Georgia Tech) and Professor Miho Mazereeuw (MIT) 
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+\vspace{5pt}
+
+\begin{twocolentry}{2025}
+\textbf{London-Singapore Urban Analytics Joint Seminar for Liveable Cities}  
+\end{twocolentry}
+\begin{onecolentry}
+https://ual.sg/seminars/
+\begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Coordinate exchange and research presentation
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+\vspace{5pt}
+
+\begin{twocolentry}{2025}
+\textbf{Cambridge-NUS Joint Seminar}  
+\end{twocolentry}
+\begin{onecolentry}
+https://www.sustainabledesign.arct.cam.ac.uk/news/joint-seminar-day-nus-urban-analytics-lab-27th-june-2025
+\begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Led and organize research exchange with postgraduate students and staff 
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+
+\vspace{5pt}
+\begin{twocolentry}{2023}
+\textbf{Singapore-Chulalongkorn Collaboration}  
+\end{twocolentry}
+\begin{onecolentry}
+https://ual.sg/post/2023/07/28/visit-by-uddc-from-chulalongkorn-university/
+\begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Facilitate research exchange with postgraduate students and staff 
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+
+\vspace{10pt}
+
+\begin{twocolentry}{2023}
+\textbf{Singapore Institute of Planners Mentorship Programme} 
+\end{twocolentry}
+\begin{onecolentry}
+https://www.planning.org.sg/nw/20250106/SIP-Mentor-Program2.pdf
+     \begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Experience sharing and engagement with young planners
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{2016}
+\textbf{NUS Real Estate Ambassador Programme} 
+\end{twocolentry}
+\begin{onecolentry}
+https://studylib.net/doc/13142814/nus-real-estate-news
+     \begin{adjustwidth}{0.5em}{0pt}
+        \begin{highlightsforbulletentries}
+            \setlength{\itemsep}{-2pt} % Try 0pt, 2pt, or even -2pt for extra tightness
+            \item Lead highschool outreach activities on urban planning and the built environment
+            \item Organize campus open house booth and activities
+        \end{highlightsforbulletentries}
+    \end{adjustwidth}    
+\end{onecolentry}
+\vspace{10pt}
+
+
+
+\section{MEDIA COVERAGE}
+\vspace{5pt}
+\begin{twocolentry}{Forthcoming}
+\textbf{Mapillary Blog} 
+\end{twocolentry}
+\begin{onecolentry}
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{2026}
+\textbf{Frontiere, Politecnico di Milano} 
+\end{twocolentry}
+\begin{onecolentry}
+"The healing city" (co-authored with Carlo Ratti)
+
+https://www.frontiere.polimi.it/en/detail/healing-city-carlo-ratti-winston-yap-nature-health
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{2026}
+\textbf{MIT News} 
+\end{twocolentry}
+\begin{onecolentry}
+"How urban design leads to better wellness"
+
+https://news.mit.edu/2026/how-urban-design-leads-to-better-wellness-0701
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{2025}
+\textbf{College of Design and Engineering Research} 
+\end{twocolentry}
+\begin{onecolentry}
+"AI model maps building emissions to drive smarter, fairer climate solutions | CDE Research"
+
+https://www.youtube.com/watch?v=rushehhq\_iI
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{2025}
+\textbf{Urban Analytics Lab} 
+\end{twocolentry}
+\begin{onecolentry}
+"Building smarter, more sustainable, liveable cities: The Urban Analytics Lab"
+
+https://vimeo.com/764033095
+\end{onecolentry}
+\vspace{10pt}
+
+\begin{twocolentry}{2025}
+\textbf{ASHRAE Insights Newsletter} 
+\end{twocolentry}
+\begin{onecolentry}
+"AI model maps building emissions to support fairer climate policies"
+\end{onecolentry}
+\vspace{10pt}
+
+
+\end{document}
+\end{document}

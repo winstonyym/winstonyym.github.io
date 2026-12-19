@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+	<rect width="1600" height="1000" fill="#3a3f4b"/>
+	<rect x="60" y="60" width="1480" height="880" fill="none" stroke="#aab0bd" stroke-width="4" stroke-dasharray="24 18"/>
+	<text x="800" y="520" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="72" text-anchor="middle">Image placeholder</text>
+</svg>
